@@ -67,3 +67,5 @@
 - **Simplicity First**: Make every change as simple as possible. Impact minimal code.
 - **No Laziness**: Find root causes. No temporary fixes. Senior developer standards.
 - **Minimal Impact**: Changes should only touch what's necessary. Avoid introducing bugs.
+- **Session Handoff**: Work spans sessions and machines. Project knowledge goes in repo docs, never only in auto memory (it is machine-local). Before stopping, update the project's status doc and commit+push, so the next session starts from the same state.
+- **Serena**: When `.serena/` appears in a code project, commit the shared config (`project.yml`, `memories/`); Serena's own `.gitignore` already excludes local files.
