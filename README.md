@@ -16,6 +16,18 @@ setup.ps1         Windows PowerShell
 ```
 MCP 서버(serena, context7)는 스크립트가 **user 범위**로 등록한다 (모든 프로젝트에서 사용).
 
+## 플러그인
+`claude/plugins.txt`에 적힌 것을 setup이 설치한다. 지금 들어 있는 것:
+
+| 플러그인 | 하는 일 | 업데이트 |
+|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 엔지니어링 스킬 모음 (`/grill-me`, `/tdd`, `/handoff` 등). 부를 때만 동작 | 공식 마켓, 자동 |
+| [ponytail](https://github.com/DietrichGebert/ponytail) | "필요한 코드만" 상시 규칙 + `/ponytail-review`·`/ponytail-audit`. 끄기: `/ponytail off` | `settings.json`의 `autoUpdate`로 자동 |
+
+검토했지만 넣지 않은 것과 이유는 `plugins.txt` 아래쪽 주석에 있다.
+- 플러그인을 설치하면 Claude Code가 `settings.json`의 `enabledPlugins`·`extraKnownMarketplaces`를 고친다. 이 저장소에 함께 커밋한다
+- 남의 스킬을 이 저장소로 복사해 고쳐 쓰고 싶으면 `claude/skills/`에 넣고, 원본 `LICENSE`(저작권 표시)를 같이 둔다 (전부 MIT)
+
 ## 설치
 ```bash
 git clone https://github.com/JiSeungRyul/dotfiles.git   # 위치는 자유
@@ -44,6 +56,11 @@ setx CONTEXT7_API_KEY "..."          # windows (새 터미널부터 적용)
 | windows (개발자 모드 OFF) | 폴더=정션, 파일=복사 | 파일(CLAUDE.md, settings.json)은 setup 다시 실행 |
 
 ## 다른 기계와 맞추기
+Claude Code를 시작할 때마다 `SessionStart` 훅이 이 저장소를 `git pull --ff-only`로 조용히 당겨온다 (`settings.json`의 `hooks`).
+- 링크된 것(`CLAUDE.md`, `settings.json`, `skills/` 등)은 pull만으로 반영된다
+- 네트워크가 없거나, 커밋 안 한 변경과 충돌하면 아무것도 하지 않고 넘어간다 → 그때는 직접 `git pull`
+- `CLAUDE.md`가 링크가 아니라 복사된 기계(윈도우 개발자 모드 OFF)에서는 저장소 위치를 못 찾아 동작하지 않는다 → 직접 `git pull` 후 setup
+- `plugins.txt`에 새 플러그인이 생겼으면 setup을 한 번 다시 실행:
 ```bash
 cd dotfiles && git pull && ./setup.sh
 ```
