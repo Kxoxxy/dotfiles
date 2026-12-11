@@ -1,2 +1,6 @@
 # Serena MCP가 작업 폴더마다 만드는 설정 (이 저장소는 공통 설정이라 불필요)
 .serena/
+
+# Claude Code가 계정 스킬을 자동 동기화하며 만드는 폴더 (기계마다 다시 받음)
+claude/skills/synced/
+claude/skills/.trash/
