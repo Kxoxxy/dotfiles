@@ -4,3 +4,6 @@
 # Claude Code가 계정 스킬을 자동 동기화하며 만드는 폴더 (기계마다 다시 받음)
 claude/skills/synced/
 claude/skills/.trash/
+
+# macOS 폴더 메타데이터
+.DS_Store

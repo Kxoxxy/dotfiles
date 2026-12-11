@@ -1,6 +1,7 @@
 # dotfiles — Claude Code 공통 설정
 
-어느 기계에서든 Claude Code를 같은 규칙·권한·도구로 쓰기 위한 저장소.
+> **Claude Code 전용.** 어느 기계에서든 Claude Code를 같은 규칙·권한·도구로 쓰기 위한 설정 저장소.
+> 수정 없이 그대로 설치해도 바로 동작하는 완성된 기본값이다.
 
 ## 구성
 ```
@@ -16,21 +17,27 @@ setup.ps1         Windows PowerShell
 ```
 MCP 서버(serena, context7)는 스크립트가 **user 범위**로 등록한다 (모든 프로젝트에서 사용).
 
-## 플러그인
-`claude/plugins.txt`에 적힌 것을 setup이 설치한다. 지금 들어 있는 것:
+## 들어 있는 것
+- **전역 규칙(`CLAUDE.md`)**: 계획 먼저, 검증 증거 없이 완료 금지, 단순함 우선, 실수하면 교훈 기록, 반복 작업은 스킬로
+- **권한(`settings.json`)**: 읽기 전용 git 명령 허용, `.env`·키 파일 읽기 금지
+- **자동 동기화**: 세션 시작 시 이 저장소를 `git pull` ([아래](#다른-기계와-맞추기))
+- **MCP**: [serena](https://github.com/oraios/serena)(코드 탐색), [context7](https://github.com/upstash/context7)(최신 라이브러리 문서)
+- **플러그인**:
 
 | 플러그인 | 하는 일 | 업데이트 |
 |---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 엔지니어링 스킬 모음 (`/grill-me`, `/tdd`, `/handoff` 등). 부를 때만 동작 | 공식 마켓, 자동 |
 | [ponytail](https://github.com/DietrichGebert/ponytail) | "필요한 코드만" 상시 규칙 + `/ponytail-review`·`/ponytail-audit`. 끄기: `/ponytail off` | `settings.json`의 `autoUpdate`로 자동 |
 
-검토했지만 넣지 않은 것과 이유는 `plugins.txt` 아래쪽 주석에 있다.
-- 플러그인을 설치하면 Claude Code가 `settings.json`의 `enabledPlugins`·`extraKnownMarketplaces`를 고친다. 이 저장소에 함께 커밋한다
-- 남의 스킬을 이 저장소로 복사해 고쳐 쓰고 싶으면 `claude/skills/`에 넣고, 원본 `LICENSE`(저작권 표시)를 같이 둔다 (전부 MIT)
+검토했지만 넣지 않은 것과 이유는 `claude/plugins.txt` 아래쪽 주석에 있다.
 
 ## 설치
+필요한 것: [Claude Code](https://docs.claude.com/en/docs/claude-code), git. serena를 쓰려면 [uv](https://docs.astral.sh/uv/)도.
+
+**fork 해서 쓴다** (그냥 clone하지 말 것). 세션 시작마다 자동 pull을 하므로, 남의 저장소를 clone하면 그 사람이 push한 설정(권한·훅 포함)이 내 기계에 그대로 들어온다. fork하면 내 설정은 내가 관리한다.
+
 ```bash
-git clone https://github.com/JiSeungRyul/dotfiles.git   # 위치는 자유
+gh repo fork JiSeungRyul/dotfiles --clone   # 또는 GitHub에서 Fork 후 내 저장소를 clone
 cd dotfiles
 
 ./setup.sh                                              # mac / linux
@@ -41,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1    # windows
 - 일부가 실패해도 나머지는 계속 진행하고 마지막에 요약
 
 ### Context7 API 키 (선택)
-키는 저장소에 넣지 않는다. 환경변수로 넣고 setup 실행:
+없어도 동작한다. 키는 저장소에 넣지 않고 환경변수로 넣은 뒤 setup 실행:
 ```bash
 export CONTEXT7_API_KEY=...          # mac/linux (~/.zshrc 등)
 setx CONTEXT7_API_KEY "..."          # windows (새 터미널부터 적용)
@@ -66,8 +73,22 @@ cd dotfiles && git pull && ./setup.sh
 ```
 한 기계에서 설정을 바꿨으면 이 저장소에서 커밋·푸시.
 
+## 바꿔 쓰고 싶을 때 (선택)
+바꾸지 않아도 된다. 바꾸고 싶은 것만:
+- 규칙: `claude/CLAUDE.md`
+- 권한·훅: `claude/settings.json`
+- 플러그인: `claude/plugins.txt` (한 줄에 하나, 공식 외 마켓은 `marketplace 소유자/저장소` 줄 먼저)
+- 내 스킬·커맨드·에이전트: `claude/skills/`, `claude/commands/`, `claude/agents/`
+- 남의 스킬을 복사해 고쳐 쓸 때는 원본 `LICENSE`(저작권 표시)를 같이 둔다
+
+플러그인을 설치하면 Claude Code가 `settings.json`의 `enabledPlugins`·`extraKnownMarketplaces`를 고친다. 함께 커밋하면 된다.
+
 ## 주의
 - `~/.claude.json`은 올리지 않는다 (로그인·기계별 정보 포함 가능)
 - `settings.json`에 토큰·키·개인 경로 넣지 않기. 기계별 설정은 `~/.claude/settings.local.json`
 - 링크된 상태에서 Claude Code가 권한 "항상 허용" 등을 저장하면 이 저장소의 `settings.json`이 바뀐다 → `git diff`로 확인 후 커밋할지 결정
 - 웹/클라우드 세션에는 홈 폴더 설정이 적용되지 않는다. 그쪽은 각 프로젝트 저장소의 `CLAUDE.md`, `.claude/settings.json`이 담당
+- 공개 fork라면 커밋 이메일이 공개된다. 숨기려면 GitHub noreply 주소를 쓴다: `git config user.email "<id>+<login>@users.noreply.github.com"`
+
+## License
+[MIT](LICENSE)
