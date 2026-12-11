@@ -21,21 +21,23 @@ claude/
 setup.sh          macOS / Linux / Git Bash
 setup.ps1         Windows PowerShell
 ```
-MCP 서버(serena, context7)는 스크립트가 **user 범위**로 등록한다 (모든 프로젝트에서 사용).
 
 ## 들어 있는 것
 - **전역 규칙(`CLAUDE.md`)**: 계획 먼저, 검증 증거 없이 완료 금지, 단순함 우선, 실수하면 교훈 기록, 반복 작업은 스킬로
 - **권한(`settings.json`)**: 읽기 전용 git 명령 허용, `.env`·키 파일 읽기 금지
 - **자동 동기화**: 세션 시작 시 이 저장소를 `git pull` ([아래](#다른-기계와-맞추기))
-- **MCP**: [serena](https://github.com/oraios/serena)(코드 탐색), [context7](https://github.com/upstash/context7)(최신 라이브러리 문서)
-- **플러그인**:
 
-| 플러그인 | 하는 일 | 업데이트 |
-|---|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 엔지니어링 스킬 모음 (`/grill-me`, `/tdd`, `/handoff` 등). 부를 때만 동작 | 공식 마켓, 자동 |
-| [ponytail](https://github.com/DietrichGebert/ponytail) | "필요한 코드만" 상시 규칙 + `/ponytail-review`·`/ponytail-audit`. 끄기: `/ponytail off` | `settings.json`의 `autoUpdate`로 자동 |
+### 외부 도구 (총 4개: MCP 2 + 플러그인 2)
+setup이 모두 **user 범위**로 설치한다 → 모든 프로젝트에서 켜짐.
 
-검토했지만 넣지 않은 것과 이유는 `claude/plugins.txt` 아래쪽 주석에 있다.
+| 종류 | 이름 | 하는 일 | 필요한 것 | 업데이트 |
+|---|---|---|---|---|
+| MCP | [serena](https://github.com/oraios/serena) | 코드를 함수·클래스 단위로 찾고 고침 (파일 통째로 안 읽어 토큰 절약) | [uv](https://docs.astral.sh/uv/) (없으면 건너뜀) | 버전 고정 없음: 실행 때 GitHub 최신 코드를 받을 수 있음 |
+| MCP | [context7](https://github.com/upstash/context7) | 라이브러리 최신 문서 조회 | 없음 (API 키는 [선택](#context7-api-키-선택)) | 원격 서비스라 항상 최신 |
+| 플러그인 | [mattpocock/skills](https://github.com/mattpocock/skills) | 엔지니어링 스킬 모음 (`/grill-me`, `/tdd`, `/handoff` 등). 부를 때만 동작 | 없음 | 공식 마켓, 자동 |
+| 플러그인 | [ponytail](https://github.com/DietrichGebert/ponytail) | "필요한 코드만" 상시 규칙 + `/ponytail-review`·`/ponytail-audit`. 끄기: `/ponytail off` | 없음 | 제3자 마켓, `settings.json`의 `autoUpdate`로 자동 |
+
+모두 외부(개인·회사) 저장소의 코드라 업데이트가 검토 없이 들어온다. 검토했지만 넣지 않은 것과 이유는 `claude/plugins.txt` 아래쪽 주석에 있다.
 
 ## 설치
 필요한 것: [Claude Code](https://docs.claude.com/en/docs/claude-code), git. serena를 쓰려면 [uv](https://docs.astral.sh/uv/)도.
