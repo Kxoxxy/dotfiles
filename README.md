@@ -91,7 +91,8 @@ cd dotfiles && git pull && ./setup.sh
 
 ## 주의
 - `~/.claude.json`은 올리지 않는다 (로그인·기계별 정보 포함 가능)
-- `settings.json`에 토큰·키·개인 경로 넣지 않기. 기계별 설정은 `~/.claude/settings.local.json`
+- `settings.json`에 토큰·키·개인 경로 넣지 않기. 프로젝트별 개인 설정은 그 프로젝트의 `.claude/settings.local.json`에 둔다 (홈 폴더용 local 파일은 없다)
+- auto mode를 쓰면 Claude Code가 `settings.json`에 `autoMode`(프로젝트 배포 대상·비밀값 이름 등)를 써넣을 수 있다. `autoMode`는 이 파일에서만 읽혀서 다른 곳으로 옮길 수 없으니, 커밋하지 말고 버리거나 범용 규칙만 남긴다 (CI가 막는다)
 - 링크된 상태에서 Claude Code가 권한 "항상 허용" 등을 저장하면 이 저장소의 `settings.json`이 바뀐다 → `git diff`로 확인 후 커밋할지 결정
 - 웹/클라우드 세션에는 홈 폴더 설정이 적용되지 않는다. 그쪽은 각 프로젝트 저장소의 `CLAUDE.md`, `.claude/settings.json`이 담당
 - 공개 fork라면 커밋 이메일이 공개된다. 숨기려면 GitHub noreply 주소를 쓴다: `git config user.email "<id>+<login>@users.noreply.github.com"`

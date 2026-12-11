@@ -1,0 +1,33 @@
+name: check
+on: [push, pull_request]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: settings.json 문법
+        run: python3 -m json.tool claude/settings.json >/dev/null
+      - name: 기계·프로젝트 정보(autoMode)가 섞여 들어오지 않았는지
+        run: python3 -c "import json,sys; sys.exit('autoMode는 커밋하지 않는다 (README 주의 참고)' if 'autoMode' in json.load(open('claude/settings.json')) else 0)"
+      - name: setup.sh 문법
+        run: bash -n setup.sh
+      - name: 빈 홈 폴더에 두 번 설치 → 링크 확인
+        run: |
+          export HOME="$(mktemp -d)"
+          ./setup.sh && ./setup.sh
+          for f in CLAUDE.md settings.json commands agents skills; do
+            [ "$(readlink "$HOME/.claude/$f")" = "$PWD/claude/$f" ] || { echo "링크 안 됨: $f"; exit 1; }
+          done
+          ! ls -d "$HOME"/.claude/backup-* 2>/dev/null || { echo "두 번째 실행이 백업을 만듦"; exit 1; }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setup.ps1 문법
+        shell: pwsh
+        run: |
+          $errs = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\setup.ps1", [ref]$null, [ref]$errs) | Out-Null
+          if ($errs) { $errs; exit 1 }
