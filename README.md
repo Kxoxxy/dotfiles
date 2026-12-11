@@ -37,7 +37,7 @@ MCP 서버(serena, context7)는 스크립트가 **user 범위**로 등록한다 
 **fork 해서 쓴다** (그냥 clone하지 말 것). 세션 시작마다 자동 pull을 하므로, 남의 저장소를 clone하면 그 사람이 push한 설정(권한·훅 포함)이 내 기계에 그대로 들어온다. fork하면 내 설정은 내가 관리한다.
 
 ```bash
-gh repo fork JiSeungRyul/dotfiles --clone   # 또는 GitHub에서 Fork 후 내 저장소를 clone
+gh repo fork Kxoxxy/dotfiles --clone   # 또는 GitHub에서 Fork 후 내 저장소를 clone
 cd dotfiles
 
 ./setup.sh                                              # mac / linux
